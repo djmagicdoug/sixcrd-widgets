@@ -1,0 +1,43 @@
+<div id="sixcrd-carousel" style="position:relative;width:100%;overflow:hidden;border-radius:8px;">
+<img id="sixcrd-photo" src="https://imagedelivery.net/dPmMv1xY7ie9LFbiF5ayRQ/c3b533e1-84ea-499a-8485-aee547c3f700/carousel" alt="Dog and toys" style="display:block;width:100%;height:auto;">
+<button id="sixcrd-prev" aria-label="Previous image" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:white;border:0;border-radius:50%;width:36px;height:36px;font-size:24px;">&#8249;</button>
+<button id="sixcrd-next" aria-label="Next image" style="position:absolute;right:10px;top:50%;transform:translateY(-50%);background:rgba(0,0,0,.5);color:white;border:0;border-radius:50%;width:36px;height:36px;font-size:24px;">&#8250;</button>
+<button id="sixcrd-pause" aria-label="Pause slideshow" style="position:absolute;right:10px;top:10px;background:rgba(0,0,0,.5);color:white;border:0;border-radius:50%;width:32px;height:32px;">&#10074;&#10074;</button>
+</div>
+<script>
+(function() {
+  var base = "https://imagedelivery.net/dPmMv1xY7ie9LFbiF5ayRQ/";
+  var images = [
+  "c3b533e1-84ea-499a-8485-aee547c3f700",
+  "014defb6-4953-4ee2-e60c-ffb61e797c00",
+  "32085b53-6b74-45bb-9f1b-84fc2cd70b00",
+  "f2e6ba7e-92da-443a-2c70-3260998bc900"
+];
+  var descriptions = ["Dog and toys","Cat","Two parakeets","Bird cages"];
+  var photo = document.getElementById("sixcrd-photo");
+  var pause = document.getElementById("sixcrd-pause");
+  var index = 0;
+  var timer;
+  var playing = true;
+  function show(n) {
+    index = (n + images.length) % images.length;
+    photo.src = base + images[index] + "/carousel";
+    photo.alt = descriptions[index];
+  }
+  function start() {
+    clearInterval(timer);
+    if (playing) {
+      timer = setInterval(function() { show(index + 1); }, 5000);
+    }
+  }
+  document.getElementById("sixcrd-prev").onclick = function() { show(index - 1); start(); };
+  document.getElementById("sixcrd-next").onclick = function() { show(index + 1); start(); };
+  pause.onclick = function() {
+    playing = !playing;
+    pause.innerHTML = playing ? "&#10074;&#10074;" : "&#9654;";
+    pause.setAttribute("aria-label", playing ? "Pause slideshow" : "Play slideshow");
+    start();
+  };
+  start();
+})();
+</script>
