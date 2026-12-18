@@ -15,7 +15,7 @@ window.MENU15_RESTAURANTS = [
     lng: -115.1679801,
     hours: {"mon":"11:00-22:00","tue":"11:00-22:00","wed":"11:00-22:00","thu":"11:00-22:00","fri":"11:00-01:00","sat":"11:00-01:00","sun":"11:00-22:00"},
     happy: "Monday to Friday, 3 to 6 PM",
-    perk: "Free cannoli with any entrée, Monday to Wednesday. Mention Menu15.",
+    perk: "Free cannoli with any entr\u00e9e, Monday to Wednesday. Mention Menu15.",
     website: "https://example.com/menu",
     reviews: "https://www.google.com/maps/",
     buttons: [{"label":"Order Online","url":"https://www.doordash.com/"},{"label":"Reservations","url":"https://www.opentable.com/"}],
@@ -32,14 +32,14 @@ window.MENU15_RESTAURANTS = [
         ["Minestrone",10,"Vegetable broth, beans, pasta, seasonal vegetables","Vegan"]
       ] },
       { title: "Pasta & Pizza", items: [
-        ["Spaghetti Bolognese",23,"Beef and pork ragù, tomato, Parmesan"],
+        ["Spaghetti Bolognese",23,"Beef and pork rag\u00f9, tomato, Parmesan"],
         ["Fettuccine Alfredo",21,"Egg pasta, cream, Parmesan","Vegetarian"],
         ["Penne Arrabbiata",20,"Tomato, garlic, red pepper flakes","Vegan"],
         ["Mushroom Ravioli",24,"Ricotta-filled pasta, mushrooms, sage butter","Vegetarian"],
         ["Margherita Pizza",19,"Tomato, mozzarella, basil","Vegetarian"],
         ["Sausage & Peppers Pizza",22,"Italian sausage, peppers, mozzarella"]
       ] },
-      { title: "Entrées & Sweets", items: [
+      { title: "Entr\u00e9es & Sweets", items: [
         ["Chicken Piccata",26,"Chicken breast, lemon-caper butter, potatoes"],
         ["Eggplant Parmesan",23,"Breaded eggplant, marinara, mozzarella","Vegetarian"],
         ["Salmon al Limone",29,"Salmon, lemon, roasted asparagus","Gluten-Free"],
@@ -145,7 +145,7 @@ window.MENU15_RESTAURANTS = [
         ["Pulled Pork Sandwich",16,"Slow-cooked pork, coleslaw, brioche"],
         ["Grilled Chicken Sandwich",16,"Chicken breast, avocado, garlic aioli"]
       ] },
-      { title: "Entrées", items: [
+      { title: "Entr\u00e9es", items: [
         ["Grilled Salmon",26,"Seasonal vegetables, roasted potatoes"],
         ["New York Strip",32,"Garlic butter, mashed potatoes"],
         ["Barbecue Ribs",28,"Slow-cooked ribs, fries, coleslaw"],
