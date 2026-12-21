@@ -37,7 +37,7 @@
     '#pincrd-pins .pc-search input{width:100%;height:42px;padding:0 12px 0 36px;border:1px solid #c9bfaf;border-radius:6px;background:var(--paper);color:var(--ink);font-size:16px;}' +
     '#pincrd-pins .pc-filters{display:flex;align-items:center;gap:5px;overflow-x:auto;padding:2px 1px 6px;margin-bottom:6px;scrollbar-width:none;}' +
     '#pincrd-pins .pc-filters::-webkit-scrollbar{display:none;}' +
-    '#pincrd-pins .pc-group{display:flex;gap:5px;flex:none;}' +
+    '#pincrd-pins .pc-group{display:flex;align-items:center;gap:5px;flex:none;}' +
     '#pincrd-pins .pc-divider{flex:none;width:1px;height:22px;background:#c9bfaf;margin:0 3px;}' +
     '#pincrd-pins .pc-filter{flex:none;border:1px solid #c9bfaf;border-radius:20px;background:var(--paper);color:var(--ink);white-space:nowrap;font-family:' + H + ';font-size:12px;font-weight:700;padding:7px 11px;cursor:pointer;}' +
     '#pincrd-pins .pc-filter[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);}' +
@@ -201,13 +201,14 @@
     function btn(group, key, label, on) {
       return '<button type="button" class="pc-filter" data-group="' + group + '" data-key="' + esc(key) + '" aria-pressed="' + on + '">' + esc(label) + '</button>';
     }
+    var allOn = state.type === 'all' && state.cat === 'all';
     filters.innerHTML =
-      '<div class="pc-group" role="group" aria-label="Pin type">' +
-        btn('type', 'all', 'All', state.type === 'all') +
+      '<div class="pc-group" role="group" aria-label="Filter pins">' +
+        btn('type', 'all', 'All', allOn) +
         TYPES.map(function (t) { return btn('type', t.key, t.label, state.type === t.key); }).join('') +
-      '</div>' +
-      (cats.length > 1 ? '<span class="pc-divider" aria-hidden="true"></span><div class="pc-group" role="group" aria-label="Category">' +
-        cats.map(function (c) { return btn('cat', c, c, state.cat === c); }).join('') + '</div>' : '');
+        (cats.length > 1 ? '<span class="pc-divider" aria-hidden="true"></span>' +
+          cats.map(function (c) { return btn('cat', c, c, state.cat === c); }).join('') : '') +
+      '</div>';
   }
 
   function card(p) {
@@ -343,8 +344,9 @@
     var b = e.target.closest('[data-group]');
     if (!b) return;
     var g = b.getAttribute('data-group'), k = b.getAttribute('data-key');
-    if (g === 'type') state.type = k;
-    else state.cat = state.cat === k ? 'all' : k;
+    /* One filter at a time: picking any button clears the others */
+    if (g === 'type') { state.type = k; state.cat = 'all'; }
+    else { state.cat = k; state.type = 'all'; }
     state.shown = PAGE_SIZE;
     renderFilters(); renderGrid();
   });
