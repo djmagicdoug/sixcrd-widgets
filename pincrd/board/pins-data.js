@@ -129,3 +129,21 @@ window.PINCRD_BOARD = [
     flyer: 'desert-sound-flyer.jpg',
     buttons: [{ label: 'Listen', url: 'https://example.com/music' }] }
 ];
+
+/* PinCrd videos: same weekly rules as pins.
+   url: a YouTube, Vimeo, TikTok, or Instagram link. YouTube thumbnails load on their own;
+   for other platforms add image (file name in pincrd/images, or a full https link).
+   vertical: true for tall videos (TikTok, Reels, Shorts are tall by default). */
+window.PINCRD_VIDEOS = [
+  { poster: 'Red Rock Auto Spa', title: 'Inside a full detail, start to finish',
+    category: 'Services', area: 'Southwest',
+    about: 'Hand wash, interior detailing, and ceramic coating in the Southwest.',
+    url: 'https://youtu.be/ksg7nC-i1a8',
+    starts: '2026-12-17', ends: '2027-01-14',
+    buttons: [{ label: 'Book a detail', url: 'https://example.com/book' }] },
+  { poster: 'Midnight Snack', title: 'Spreading a little Thanksgiving around the community',
+    category: 'Arts & Entertainment', area: 'Downtown',
+    about: 'Music, art, fashion, and food from downtown Las Vegas.',
+    url: 'https://www.instagram.com/p/CWtqn-wBTIJ/',
+    starts: '2026-12-17', ends: '2027-01-14' }
+];
