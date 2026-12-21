@@ -1,11 +1,12 @@
 /* PinCrd board: weekly pins.
    type: special or announcement
-   category: Eat & Drink, Retail, Services, or Neighbors
+   category: Eat & Drink, Retail, Services, or Arts & Entertainment
    headline: short and big (15% OFF, NOW OPEN); sub: one short line under it
    starts / ends: Thursdays. A pin goes up 6 AM Las Vegas time on starts and comes down 6 AM on ends.
    image: file name in pincrd/images, or a full https link (R2). imageType: logo or photo.
    buttons: up to two (label, url). Call and Directions are added automatically from phone and address.
-   flyer: optional https link to the pin's flyer page. */
+   flyer: optional flyer image (file name in pincrd/images, or a full https link). It shows at the top of the pop-up;
+   the pin text must still carry every detail (date, time, place, price) so screen readers get it all. */
 window.PINCRD_BOARD = [
   { type: 'special', category: 'Eat & Drink', area: 'Henderson Green Valley',
     poster: 'The Copper Spoon', kind: 'Gastropub',
@@ -117,17 +118,14 @@ window.PINCRD_BOARD = [
     phone: '(702) 555-0177',
     image: 'rolling-wrench-mobile-mechanic.jpg', imageType: 'photo',
     buttons: [{ label: 'Request a quote', url: 'https://example.com/quote' }] },
-  { type: 'announcement', category: 'Neighbors', area: 'Henderson Green Valley',
-    poster: 'Green Valley Animal Rescue', kind: 'Nonprofit',
-    headline: 'FOSTERS NEEDED', sub: 'Dogs and cats this winter',
-    details: 'We cover food, supplies, and vet care. Fosters keep a pet for two to eight weeks until adoption.',
-    about: 'Volunteer run dog and cat rescue serving Henderson since 2015.',
+  { type: 'announcement', category: 'Arts & Entertainment', area: 'Downtown',
+    poster: 'Desert Sound Collective', kind: 'Live Band',
+    headline: 'LIVE FRIDAY', sub: 'Jan 9 at The Neon Lounge',
+    details: 'Four piece desert rock band playing two sets, 9 PM and 10:30 PM, Friday, January 9. No cover. Merch and CDs at the table.',
+    goodToKnow: '21 and over. Street parking on Fremont and 6th.',
+    about: 'Las Vegas band playing original desert rock since 2019.',
     starts: '2026-12-17', ends: '2027-01-14',
-    buttons: [{ label: 'Become a foster', url: 'https://example.com/foster' }] },
-  { type: 'special', category: 'Neighbors', area: 'Southwest',
-    poster: 'Mountain\'s Edge Garage Sale', kind: 'Neighborhood',
-    headline: 'GARAGE SALE', sub: 'Sat, Jan 10, 7 AM',
-    details: 'Twelve homes on the same street, one big sale. Furniture, kids\' clothes, tools, and holiday decor. Cash and Venmo.',
-    starts: '2026-12-31', ends: '2027-01-14',
-    address: 'Mountain\'s Edge Pkwy & Buffalo Dr' }
+    address: '600 Fremont St, Las Vegas, NV',
+    flyer: 'desert-sound-flyer.jpg',
+    buttons: [{ label: 'Listen', url: 'https://example.com/music' }] }
 ];

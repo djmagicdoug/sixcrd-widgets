@@ -10,9 +10,9 @@
   var PAGE_SIZE = 30;
   var TYPES = [{ key: 'special', label: 'Specials' }, { key: 'announcement', label: 'Announcements' }];
   var TYPE_LABEL = { special: 'Special', announcement: 'Announcement' };
-  var CATS = ['Eat & Drink', 'Retail', 'Services', 'Neighbors'];
-  var CAT_ICON = { 'Eat & Drink': '\uD83C\uDF7D\uFE0F', 'Retail': '\uD83D\uDECD\uFE0F', 'Services': '\uD83D\uDEE0\uFE0F', 'Neighbors': '\uD83C\uDFE1' };
-  var PIN_COLOR = { special: '#b7443c', announcement: '#d5a127', neighbors: '#55835b' };
+  var CATS = ['Eat & Drink', 'Retail', 'Services', 'Arts & Entertainment'];
+  var CAT_ICON = { 'Eat & Drink': '\uD83C\uDF7D\uFE0F', 'Retail': '\uD83D\uDECD\uFE0F', 'Services': '\uD83D\uDEE0\uFE0F', 'Arts & Entertainment': '\uD83C\uDFB5' };
+  var PIN_COLOR = { special: '#b7443c', announcement: '#d5a127' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   var DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
@@ -55,7 +55,13 @@
     '#pincrd-pins .pc-pin{position:absolute;top:2px;right:3px;width:22px;height:27px;pointer-events:none;filter:drop-shadow(1px 1px 1px rgba(0,0,0,.2));}' +
     '#pincrd-pins .pc-head{font-family:' + H + ';font-size:18px;line-height:1.15;color:var(--navy);font-weight:800;letter-spacing:-.3px;overflow-wrap:anywhere;}' +
     '#pincrd-pins .pc-sub{font-size:14px;line-height:1.25;color:#383a36;margin-top:3px;overflow-wrap:anywhere;}' +
-    '#pincrd-pins .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:7px;color:#827866;font-size:12px;}' +
+    '#pincrd-pins .pc-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:auto;padding-top:7px;color:var(--muted);font-size:12px;}' +
+    '#pincrd-pins .pc-flag{font-family:' + H + ';font-size:10px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--navy);border:1px solid #c9d6e4;background:#e8edf4;border-radius:4px;padding:1px 5px;margin-left:4px;}' +
+    '#pincrd-pins .pc-sr{position:absolute !important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;}' +
+    '#pincrd-pins .pc-flyer{margin:0 0 14px;}' +
+    '#pincrd-pins .pc-flyer a{display:block;border-radius:6px;overflow:hidden;border:1px solid var(--edge);background:#f3efe8;}' +
+    '#pincrd-pins .pc-flyer img{display:block;width:100%;height:auto;}' +
+    '#pincrd-pins .pc-flyer figcaption{margin-top:5px;font-size:13px;color:var(--muted);text-align:center;}' +
     '#pincrd-pins .pc-empty{grid-column:1 / -1;background:var(--paper);border:1px solid var(--edge);padding:18px;text-align:center;border-radius:4px;color:var(--muted);}' +
     '#pincrd-pins .pc-more{display:block;width:100%;margin-top:12px;font-family:' + H + ';font-size:14px;font-weight:700;padding:11px;border-radius:20px;border:1px solid #c9bfaf;background:var(--paper);color:var(--navy);cursor:pointer;}' +
     '#pincrd-pins .pc-modal{position:fixed;inset:auto;left:var(--pc-x,50%);top:var(--pc-y,50%);transform:translate(-50%,-50%);margin:0;border:0;padding:0;width:var(--pc-w,min(430px,calc(100% - 24px)));max-width:none;max-height:var(--pc-h,calc(100dvh - 24px));border-radius:10px;background:var(--paper);color:var(--ink);box-shadow:0 12px 40px rgba(0,0,0,.33);overflow:hidden;}' +
@@ -160,14 +166,14 @@
     var full = /,\s*NV\b/i.test(a) ? a : a + ', Las Vegas, NV';
     return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(full);
   }
-  function pinColor(p) { return p.category === 'Neighbors' ? PIN_COLOR.neighbors : (PIN_COLOR[p.type] || '#3e4142'); }
+  function pinColor(p) { return PIN_COLOR[p.type] || '#3e4142'; }
 
   function thumb(p) {
-    var src = imgSrc(p.image);
+    var src = imgSrc(p.image) || imgSrc(p.flyer);
     var icon = '<span aria-hidden="true">' + (CAT_ICON[p.category] || '\uD83D\uDCCC') + '</span>';
     if (!src) return '<span class="pc-thumb" aria-hidden="true">' + icon + '</span>';
     return '<span class="pc-thumb" aria-hidden="true" data-icon="' + esc(CAT_ICON[p.category] || '\uD83D\uDCCC') + '">' +
-      '<img class="' + (p.imageType === 'logo' ? 'pc-logo' : '') + '" src="' + esc(src) + '" alt="" loading="lazy"></span>';
+      '<img class="' + (p.image && p.imageType === 'logo' ? 'pc-logo' : '') + '" src="' + esc(src) + '" alt="" loading="lazy"></span>';
   }
   function identity(p, tagName) {
     return '<span class="pc-id"><span class="pc-name"' + (tagName ? ' id="pc-mname"' : '') + '>' + esc(p.poster) + '</span>' +
@@ -206,13 +212,14 @@
 
   function card(p) {
     var ends = p.ends ? 'Ends ' + shortDate(p.ends) : (p.supplies ? 'While supplies last' : '');
-    var label = p.poster + ', ' + p.headline + (p.sub ? ', ' + p.sub : '') + ', ' + (TYPE_LABEL[p.type] || 'Pin') + (ends ? ', ' + ends : '') + '. View details';
-    return '<button type="button" class="pc-card" data-i="' + p._i + '" aria-label="' + esc(label) + '">' +
+    var hasFlyer = !!imgSrc(p.flyer);
+    return '<button type="button" class="pc-card" data-i="' + p._i + '">' +
       pushpin(p) +
       '<span class="pc-top">' + thumb(p) + identity(p) + '</span>' +
       '<span class="pc-head">' + esc(p.headline) + '</span>' +
       (p.sub ? '<span class="pc-sub">' + esc(p.sub) + '</span>' : '') +
-      '<span class="pc-foot"><span>' + esc(ends) + '</span><svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></span>' +
+      '<span class="pc-sr">, ' + esc(TYPE_LABEL[p.type] || 'Pin') + ', </span>' +
+      '<span class="pc-foot"><span>' + esc(ends) + (hasFlyer ? '<span class="pc-sr">, </span><span class="pc-flag">Flyer</span>' : '') + '<span class="pc-sr">. View details</span></span><svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m9 5 7 7-7 7"/></svg></span>' +
     '</button>';
   }
   function renderGrid() {
@@ -228,6 +235,7 @@
     more.hidden = list.length <= state.shown;
   }
 
+  var NEWTAB = '<span class="pc-sr"> (opens in a new tab)</span>';
   function detail(label, value, muted) {
     return value ? '<div class="pc-detail' + (muted ? ' pc-detail-muted' : '') + '"><strong>' + esc(label) + '</strong>' + esc(value) + '</div>' : '';
   }
@@ -235,17 +243,20 @@
     var links = [];
     (p.buttons || []).slice(0, 2).forEach(function (b, n) {
       var u = b && webUrl(b.url);
-      if (u && b.label) links.push('<a class="pc-action' + (n === 0 ? ' pc-action-main' : '') + '" href="' + esc(tag(u, p)) + '" target="_blank" rel="noopener noreferrer">' + esc(b.label) + '</a>');
+      if (u && b.label) links.push('<a class="pc-action' + (n === 0 ? ' pc-action-main' : '') + '" href="' + esc(tag(u, p)) + '" target="_blank" rel="noopener noreferrer">' + esc(b.label) + NEWTAB + '</a>');
     });
-    var fl = webUrl(p.flyer);
-    if (fl) links.push('<a class="pc-action' + (links.length ? '' : ' pc-action-main') + '" href="' + esc(fl) + '" target="_blank" rel="noopener noreferrer">See flyer</a>');
     if (telHref(p.phone)) links.push('<a class="pc-action' + (links.length ? '' : ' pc-action-main') + '" href="' + esc(telHref(p.phone)) + '">Call</a>');
-    if (p.address) links.push('<a class="pc-action' + (links.length ? '' : ' pc-action-main') + '" href="' + esc(mapHref(p.address)) + '" target="_blank" rel="noopener noreferrer">Directions</a>');
+    if (p.address) links.push('<a class="pc-action' + (links.length ? '' : ' pc-action-main') + '" href="' + esc(mapHref(p.address)) + '" target="_blank" rel="noopener noreferrer">Directions' + NEWTAB + '</a>');
     var where = p.address || '';
+    var fsrc = imgSrc(p.flyer);
+    var flyer = fsrc ? '<figure class="pc-flyer"><a href="' + esc(fsrc) + '" target="_blank" rel="noopener noreferrer">' +
+      '<img src="' + esc(fsrc) + '" alt="Flyer for ' + esc(p.headline + ', ' + p.poster) + '. All details are written below.">' +
+      '<span class="pc-sr"> Open the flyer full size (opens in a new tab)</span></a>' +
+      '<figcaption aria-hidden="true">Tap the flyer to see it full size</figcaption></figure>' : '';
     var ends = endsText(p);
     return '<div class="pc-mhead">' + thumb(p) + identity(p, true) +
         '<button type="button" class="pc-close" aria-label="Close pin details"><svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 12 12" fill="none"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button></div>' +
-      '<div class="pc-mbody">' +
+      '<div class="pc-mbody">' + flyer +
         '<div class="pc-tags">' +
           '<span class="pc-tag">' + esc(TYPE_LABEL[p.type] || 'Pin') + '</span>' +
           (p.category ? '<span class="pc-tag">' + esc(p.category) + '</span>' : '') +
@@ -258,7 +269,7 @@
         detail('Good to know', p.goodToKnow) +
         detail('Where', where) +
         detail('About ' + p.poster, p.about, true) +
-        '<p class="pc-fine">Pins are paid listings posted by local businesses and neighbors; nonprofits post free. Each poster is responsible for their pin. Details may change, so please confirm before you go. <a href="https://sixcrdpolicies.sixcrd.com/" target="_blank" rel="noopener noreferrer">Terms and Privacy</a></p>' +
+        '<p class="pc-fine">Pins are paid listings posted by local businesses and independent pros. Each poster is responsible for their pin. Details may change, so please confirm before you go. <a href="https://sixcrdpolicies.sixcrd.com/" target="_blank" rel="noopener noreferrer">Terms and Privacy' + NEWTAB + '</a></p>' +
       '</div>' +
       '<div class="pc-links">' + links.join('') + '</div>';
   }
