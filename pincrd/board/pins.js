@@ -89,7 +89,12 @@
     '#pincrd-pins .pc-action{display:flex;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:9px 6px;border:1px solid var(--navy);border-radius:6px;background:var(--paper);color:var(--navy);text-decoration:none;font-family:' + H + ';font-size:14px;font-weight:700;}' +
     '#pincrd-pins .pc-action-main{background:var(--navy);color:#fff;}' +
     '#pincrd-pins .pc-links .pc-action:last-child:nth-child(odd){grid-column:1 / -1;}' +
+    '#pincrd-pins.pc-page{max-width:1200px;padding:8px 12px 16px;}' +
+    '@media(min-width:700px){#pincrd-pins.pc-page .pc-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;}}' +
+    '@media(min-width:1024px){#pincrd-pins.pc-page .pc-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;}}' +
+    '@media(min-width:700px){#pincrd-pins.pc-page .pc-search{max-width:520px;}}' +
     '@media(max-width:350px){#pincrd-pins{padding:6px 3px;}#pincrd-pins .pc-grid{gap:6px;}#pincrd-pins .pc-card{padding:10px 7px 8px;}#pincrd-pins .pc-top{gap:5px;padding-right:10px;}#pincrd-pins .pc-thumb{width:34px;height:34px;font-size:17px;}#pincrd-pins .pc-head{font-size:16px;}}';
+  if (root.getAttribute('data-layout') === 'page') root.classList.add('pc-page');
   var st = document.createElement('style');
   st.textContent = css;
   root.appendChild(st);
