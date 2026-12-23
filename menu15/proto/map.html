@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Menu15 map prototype</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{--ink:#16233a;--muted:#5a6475;--line:#e6e8ee;--bg:#f7f9fb;--navy:#17365d;--gold:#e0a526;--green:#24703f;--H:Montserrat,system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--bg);color:var(--ink);font:16px/1.45 Lato,system-ui,sans-serif;padding-bottom:90px}
+  button{font:inherit}
+  a{color:inherit}
+  .sr{position:absolute!important;width:1px;height:1px;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  button:focus-visible,a:focus-visible{outline:3px solid #477ca9;outline-offset:2px}
+  .pv{background:#fff3d6;border-bottom:1px solid #ead9a6;font-size:14px;padding:8px 16px;color:#5a4300}
+  .pv b{font-family:var(--H)}
+  .wrap{max-width:1180px;margin:0 auto;padding:0 16px}
+  header{padding:22px 0 6px}
+  h1{margin:0;font-family:var(--H);font-weight:800;font-size:30px;color:var(--navy);letter-spacing:-.6px}
+  header p{margin:4px 0 0;color:var(--muted)}
+  .grid{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+  .grid li{display:flex}
+  @media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  @media(max-width:640px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}}
+  .card{display:flex;flex-direction:column;width:100%;text-align:left;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;padding:0;cursor:pointer;color:var(--ink);box-shadow:0 1px 2px rgba(22,35,58,.06),0 6px 18px rgba(22,35,58,.07)}
+  .ph{position:relative;display:block;aspect-ratio:4/3;background:linear-gradient(135deg,#9fb3cf,#17365d)}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph .ini{position:absolute;inset:0;display:grid;place-items:center;color:#fff;font-family:var(--H);font-weight:800;font-size:30px}
+  .bd{display:flex;flex-direction:column;gap:2px;padding:10px 12px 12px}
+  .nm{font-family:var(--H);font-weight:800;font-size:16px;line-height:1.2}
+  .mt{font-size:13.5px;color:var(--muted)}
+  .op{font-size:12.5px;font-weight:700;margin-top:3px}
+  .op.on{color:var(--green)}.op.off{color:#a2361a}
+  .mapbtn{position:fixed;left:50%;bottom:calc(18px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:20;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:var(--navy);color:#fff;font-family:var(--H);font-weight:700;font-size:15px;padding:13px 20px;box-shadow:0 8px 24px rgba(10,22,40,.35);cursor:pointer}
+
+  /* Listing pop-up */
+  dialog{border:0;padding:0;color:var(--ink)}
+  .lst{width:min(520px,calc(100% - 20px));max-height:calc(100% - 20px);border-radius:12px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.35);overflow:auto}
+  .lst::backdrop,.mapdlg::backdrop{background:rgba(10,22,40,.55)}
+  .lst .ph{aspect-ratio:16/9}
+  .lb{padding:16px 18px 18px}
+  .lb h2{margin:0;font-family:var(--H);font-weight:800;font-size:24px}
+  .lb .mt{font-size:15px;margin-top:2px}
+  .row{margin-top:12px;padding-top:12px;border-top:1px solid var(--line);font-size:15px}
+  .row h3{margin:0 0 3px;font-family:var(--H);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+  .row p{margin:0}
+  .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .acts a,.acts button{display:flex;align-items:center;justify-content:center;gap:6px;padding:12px;border-radius:4px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:var(--H);font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+  .acts .main{background:var(--navy);color:#fff}
+  .acts .wide{grid-column:1/-1}
+  .x{position:absolute;right:10px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
+
+  /* Map sheet */
+  .mapdlg{width:100%;max-width:none;height:100%;max-height:none;margin:0;background:#fff}
+  .mapdlg[open]{display:flex;flex-direction:column}
+  .mtop{display:flex;align-items:center;gap:8px;padding:10px 12px;padding-top:calc(10px + env(safe-area-inset-top));border-bottom:1px solid var(--line)}
+  .mtop h2{margin:0 auto 0 4px;font-family:var(--H);font-weight:800;font-size:18px;color:var(--navy)}
+  .pill{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--navy);background:#fff;color:var(--navy);border-radius:999px;padding:8px 13px;font-family:var(--H);font-weight:700;font-size:14px;cursor:pointer}
+  .pill.dark{background:var(--navy);color:#fff}
+  #map{flex:1;min-height:0}
+  .count{position:absolute;left:12px;top:70px;z-index:500;background:#fff;border-radius:999px;padding:5px 11px;font-size:13px;font-weight:700;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+  /* photo markers */
+  .bub{width:46px;height:46px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--navy),0 4px 10px rgba(0,0,0,.35);background:var(--navy) center/cover no-repeat;display:grid;place-items:center;color:#fff;font-family:var(--H);font-weight:800;font-size:14px;transition:transform .15s ease}
+  .bub.sel{transform:scale(1.35);box-shadow:0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.4)}
+  .bub-l{position:absolute;left:50%;top:58px;transform:translateX(-50%);white-space:nowrap;background:var(--navy);color:#fff;font-family:var(--H);font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+  .leaflet-div-icon{background:none;border:0}
+  .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(23,54,93,.25)}
+  .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--navy);color:#fff;font-family:var(--H);font-weight:800}
+  .me{width:18px;height:18px;border-radius:50%;background:#2f6fd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,214,.25)}
+  /* bottom mini card */
+  .mini{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:600;display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:480px;margin:0 auto}
+  .mini .t{width:68px;height:68px;flex:none;border-radius:8px;background:linear-gradient(135deg,#9fb3cf,#17365d) center/cover no-repeat}
+  .mini .i{flex:1;min-width:0}
+  .mini .nm{font-size:16px}
+  .mini .go{display:flex;flex-direction:column;gap:6px}
+  .mini .go a,.mini .go button{border:1.5px solid var(--navy);background:#fff;color:var(--navy);font-family:var(--H);font-weight:700;font-size:13px;padding:7px 10px;border-radius:4px;text-decoration:none;text-align:center;cursor:pointer}
+  .mini .go button{background:var(--navy);color:#fff}
+  .mwrap{position:relative;flex:1;display:flex;flex-direction:column;min-height:0}
+</style>
+</head>
+<body>
+<div class="pv"><b>Prototype only.</b> Menu15 list and map test. Sample restaurants, not live listings.</div>
+<main class="wrap">
+  <header>
+    <h1>Restaurants</h1>
+    <p>Tap a restaurant for its listing, or open the map.</p>
+  </header>
+  <ul class="grid" id="grid"></ul>
+</main>
+<button type="button" class="mapbtn" id="openmap"><svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2z"/><path d="M9 4v14M15 6v14"/></svg>View map</button>
+
+<dialog class="lst" id="lst" aria-labelledby="lst-name"></dialog>
+
+<dialog class="mapdlg" id="mapdlg" aria-labelledby="map-h">
+  <div class="mtop">
+    <button type="button" class="pill" id="closemap"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>List</button>
+    <h2 id="map-h">Map</h2>
+    <button type="button" class="pill dark" id="nearme"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>Near me</button>
+  </div>
+  <div class="mwrap">
+    <div id="map" role="application" aria-label="Map of restaurants. Use the list for the same information."></div>
+    <p class="count" id="count" aria-live="polite"></p>
+    <div id="mini" class="mini" hidden></div>
+  </div>
+</dialog>
+
+<script src="restaurants-proto.js"></script>
+<script>
+(function () {
+  var R = (window.M15_PROTO || []).slice();
+  var DAYS = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'];
+  function esc(v) { return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function initials(n) { return n.split(/\s+/).filter(Boolean).slice(0, 2).map(function (w) { return w[0]; }).join('').toUpperCase(); }
+  function vegas() {
+    var p = {}; new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles', weekday: 'short', hour: '2-digit', minute: '2-digit', hour12: false })
+      .formatToParts(new Date()).forEach(function (x) { p[x.type] = x.value; });
+    return { day: p.weekday.toLowerCase().slice(0, 3), min: (+p.hour % 24) * 60 + (+p.minute) };
+  }
+  function openNow(r) {
+    var v = vegas(), h = r.hours && r.hours[v.day];
+    if (!h) return false;
+    var a = h.split('-'), s = a[0].split(':'), e = a[1].split(':');
+    var st = +s[0] * 60 + +s[1], en = +e[0] * 60 + +e[1];
+    if (en <= st) en += 1440;
+    return (v.min >= st && v.min < en) || (v.min + 1440 >= st && v.min + 1440 < en);
+  }
+  function photo(r, cls) {
+    return '<span class="' + cls + '" aria-hidden="true">' + (r.photo ? '<img src="' + esc(r.photo) + '" alt="" loading="lazy" onerror="this.remove()">' : '') +
+      '<span class="ini"' + (r.photo ? ' style="z-index:-1"' : '') + '>' + esc(initials(r.name)) + '</span></span>';
+  }
+  function dir(r) { return 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng; }
+
+  /* List */
+  var grid = document.getElementById('grid');
+  grid.innerHTML = R.map(function (r, i) {
+    var on = openNow(r);
+    return '<li><button type="button" class="card" data-i="' + i + '">' + photo(r, 'ph') +
+      '<span class="bd"><span class="nm">' + esc(r.name) + '</span><span class="mt">' + esc(r.cuisine) + ', ' + esc(r.area) + '</span>' +
+      '<span class="op ' + (on ? 'on' : 'off') + '">' + (on ? 'Open now' : 'Closed now') + '</span></span></button></li>';
+  }).join('');
+
+  /* Listing pop-up */
+  var lst = document.getElementById('lst'), opener = null;
+  function openListing(i, from) {
+    var r = R[i], on = openNow(r); opener = from || document.activeElement;
+    lst.innerHTML = '<button type="button" class="x" data-close aria-label="Close listing"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
+      photo(r, 'ph') +
+      '<div class="lb"><h2 id="lst-name">' + esc(r.name) + '</h2><p class="mt">' + esc(r.cuisine) + ', ' + esc(r.area) + (r.tier ? ', ' + esc(r.tier) : '') + '</p>' +
+      '<p class="op ' + (on ? 'on' : 'off') + '">' + (on ? 'Open now' : 'Closed now') + '</p>' +
+      (r.about ? '<div class="row"><p>' + esc(r.about) + '</p></div>' : '') +
+      (r.happy ? '<div class="row"><h3>Happy hour</h3><p>' + esc(r.happy) + '</p></div>' : '') +
+      (r.perk ? '<div class="row"><h3>Menu15 perk</h3><p>' + esc(r.perk) + '</p></div>' : '') +
+      '<div class="row"><h3>Where</h3><p>' + esc(r.address) + '</p></div>' +
+      '<div class="acts">' +
+        '<button type="button" class="main wide" data-onmap="' + i + '"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>View on map</button>' +
+        '<a href="tel:' + esc(r.phone) + '">Call</a><a href="' + esc(dir(r)) + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a>' +
+      '</div></div>';
+    lst.showModal();
+    lst.querySelector('.x').focus();
+  }
+  lst.addEventListener('click', function (e) {
+    if (e.target === lst || e.target.closest('[data-close]')) { lst.close(); return; }
+    var m = e.target.closest('[data-onmap]');
+    if (m) { var i = +m.getAttribute('data-onmap'); lst.close(); openMap(i); }
+  });
+  lst.addEventListener('close', function () { lst.innerHTML = ''; if (opener && opener.isConnected && !mapdlg.open) opener.focus(); });
+  grid.addEventListener('click', function (e) { var c = e.target.closest('.card'); if (c) openListing(+c.getAttribute('data-i'), c); });
+
+  /* Map (loads Leaflet on first open) */
+  var mapdlg = document.getElementById('mapdlg'), mini = document.getElementById('mini'), countEl = document.getElementById('count');
+  var map = null, cluster = null, markers = [], selected = -1, meMarker = null, mapOpener = null;
+  function loadCss(h) { var l = document.createElement('link'); l.rel = 'stylesheet'; l.href = h; document.head.appendChild(l); }
+  function loadJs(s) { return new Promise(function (ok, no) { var t = document.createElement('script'); t.src = s; t.onload = ok; t.onerror = no; document.head.appendChild(t); }); }
+  var CDN = 'https://cdnjs.cloudflare.com/ajax/libs/';
+  var libs = null;
+  function ensureLibs() {
+    if (libs) return libs;
+    loadCss(CDN + 'leaflet/1.9.4/leaflet.min.css');
+    loadCss(CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.css');
+    loadCss(CDN + 'leaflet.markercluster/1.5.3/MarkerCluster.Default.css');
+    libs = loadJs(CDN + 'leaflet/1.9.4/leaflet.min.js').then(function () { return loadJs(CDN + 'leaflet.markercluster/1.5.3/leaflet.markercluster.js'); });
+    return libs;
+  }
+  function icon(r, sel) {
+    var st = r.photo ? ' style="background-image:url(\'' + esc(r.photo) + '\')"' : '';
+    return L.divIcon({ className: '', iconSize: [46, 46], iconAnchor: [23, 23],
+      html: '<div style="position:relative"><div class="bub' + (sel ? ' sel' : '') + '"' + st + '>' + (r.photo ? '' : esc(initials(r.name))) + '</div>' + (sel ? '<span class="bub-l">' + esc(r.name) + '</span>' : '') + '</div>' });
+  }
+  function build() {
+    map = L.map('map', { zoomControl: true, attributionControl: true }).setView([36.12, -115.17], 11);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+      maxZoom: 19, subdomains: 'abcd',
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+    cluster = L.markerClusterGroup({ showCoverageOnHover: false, maxClusterRadius: 50 });
+    R.forEach(function (r, i) {
+      var m = L.marker([r.lat, r.lng], { icon: icon(r, false), title: r.name + ', ' + r.cuisine, alt: r.name, keyboard: true, riseOnHover: true });
+      m.on('click', function () { select(i, false); });
+      markers.push(m); cluster.addLayer(m);
+    });
+    map.addLayer(cluster);
+    map.on('moveend', updateCount);
+    map.on('click', function () { select(-1); });
+  }
+  function updateCount() {
+    var b = map.getBounds(), n = R.filter(function (r) { return b.contains([r.lat, r.lng]); }).length;
+    countEl.textContent = n + (n === 1 ? ' restaurant' : ' restaurants') + ' in view';
+  }
+  function select(i, fly) {
+    if (selected > -1) markers[selected].setIcon(icon(R[selected], false)).setZIndexOffset(0);
+    selected = i;
+    if (i < 0) { mini.hidden = true; return; }
+    var r = R[i], on = openNow(r);
+    markers[i].setIcon(icon(r, true)).setZIndexOffset(1000);
+    if (fly) cluster.zoomToShowLayer(markers[i], function () { map.setView([r.lat, r.lng], Math.max(map.getZoom(), 14)); });
+    mini.innerHTML = '<span class="t" aria-hidden="true"' + (r.photo ? ' style="background-image:url(\'' + esc(r.photo) + '\')"' : '') + '></span>' +
+      '<span class="i"><span class="nm" style="display:block">' + esc(r.name) + '</span><span class="mt" style="display:block">' + esc(r.cuisine) + ', ' + esc(r.area) + '</span>' +
+      '<span class="op ' + (on ? 'on' : 'off') + '" style="display:block">' + (on ? 'Open now' : 'Closed now') + '</span></span>' +
+      '<span class="go"><button type="button" data-see="' + i + '">See listing</button><a href="' + esc(dir(r)) + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a></span>';
+    mini.hidden = false;
+  }
+  mini.addEventListener('click', function (e) { var s = e.target.closest('[data-see]'); if (s) openListing(+s.getAttribute('data-see'), s); });
+  function openMap(focusIdx) {
+    mapOpener = document.activeElement;
+    mapdlg.showModal();
+    countEl.textContent = 'Loading map';
+    ensureLibs().then(function () {
+      if (!map) build();
+      map.invalidateSize();
+      if (typeof focusIdx === 'number') select(focusIdx, true);
+      else { select(-1); map.fitBounds(L.latLngBounds(R.map(function (r) { return [r.lat, r.lng]; })), { padding: [40, 40] }); }
+      updateCount();
+    }).catch(function () { countEl.textContent = 'The map could not load. Check your connection and try again.'; });
+  }
+  document.getElementById('openmap').addEventListener('click', function () { openMap(); });
+  document.getElementById('closemap').addEventListener('click', function () { mapdlg.close(); });
+  mapdlg.addEventListener('close', function () { if (mapOpener && mapOpener.isConnected) mapOpener.focus(); });
+  document.getElementById('nearme').addEventListener('click', function () {
+    if (!navigator.geolocation) { countEl.textContent = 'Location is not available in this browser.'; return; }
+    countEl.textContent = 'Finding you';
+    navigator.geolocation.getCurrentPosition(function (pos) {
+      var ll = [pos.coords.latitude, pos.coords.longitude];
+      if (meMarker) meMarker.setLatLng(ll); else meMarker = L.marker(ll, { icon: L.divIcon({ className: '', html: '<div class="me"></div>', iconSize: [18, 18], iconAnchor: [9, 9] }), title: 'You are here', keyboard: false }).addTo(map);
+      map.setView(ll, 13);
+    }, function () { countEl.textContent = 'Location is off. Showing all restaurants.'; }, { enableHighAccuracy: true, timeout: 8000 });
+  });
+})();
+</script>
+</body>
+</html>

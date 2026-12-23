@@ -1,0 +1,319 @@
+/* Prototype data: 4 Menu15 demo restaurants plus 6 samples. Not live listings. */
+window.M15_PROTO = [
+ {
+  "id": "local-kitchen",
+  "name": "The Local Kitchen",
+  "cuisine": "Italian",
+  "area": "South Las Vegas",
+  "tier": "$$",
+  "photo": "https://images.sixcrd.com/images/green-chile-enchiladas.jpg",
+  "phone": "+17025550101",
+  "address": "12300 Las Vegas Blvd S, Henderson, NV 89044",
+  "lat": 35.9650723,
+  "lng": -115.1679801,
+  "hours": {
+   "mon": "11:00-22:00",
+   "tue": "11:00-22:00",
+   "wed": "11:00-22:00",
+   "thu": "11:00-22:00",
+   "fri": "11:00-01:00",
+   "sat": "11:00-01:00",
+   "sun": "11:00-22:00"
+  },
+  "happy": "Monday to Friday, 3 to 6 PM",
+  "perk": "Free cannoli with any entr\u00e9e, Monday to Wednesday. Mention Menu15.",
+  "about": "A neighborhood kitchen serving handmade pasta, wood-fired favorites, and comforting classics. Join us for a casual dinner, takeout on busy nights, or a relaxed evening on our dog-friendly patio.",
+  "website": "https://example.com/menu",
+  "buttons": [
+   {
+    "label": "Order Online",
+    "url": "https://www.doordash.com/"
+   },
+   {
+    "label": "Reservations",
+    "url": "https://www.opentable.com/"
+   }
+  ]
+ },
+ {
+  "id": "saguaro-table",
+  "name": "Saguaro Table",
+  "cuisine": "Mexican",
+  "area": "South Las Vegas",
+  "tier": "$$",
+  "photo": "https://images.sixcrd.com/images/chickpea-power-bowl.jpg",
+  "phone": "+17025550102",
+  "address": "87 Japonica Ave, Las Vegas, NV 89183",
+  "lat": 35.9797597,
+  "lng": -115.1688127,
+  "hours": {
+   "mon": "11:00-22:00",
+   "tue": "11:00-22:00",
+   "wed": "11:00-22:00",
+   "thu": "11:00-22:00",
+   "fri": "11:00-22:00",
+   "sat": "11:00-22:00",
+   "sun": "11:00-22:00"
+  },
+  "happy": "Monday to Friday, 3 to 6 PM",
+  "buttons": [
+   {
+    "label": "Order Online",
+    "url": "https://www.doordash.com/"
+   },
+   {
+    "label": "Reservations",
+    "url": "https://www.opentable.com/"
+   }
+  ]
+ },
+ {
+  "id": "morning-table",
+  "name": "Morning Table",
+  "cuisine": "Cafe",
+  "area": "West Henderson",
+  "tier": "$",
+  "photo": "https://images.sixcrd.com/images/protein-pancakes.jpg",
+  "phone": "+17025550103",
+  "address": "3610 Sunridge Hts Pkwy, Ste 100, Henderson, NV 89052",
+  "lat": 35.9778355,
+  "lng": -115.1486076,
+  "hours": {
+   "mon": "07:00-15:00",
+   "tue": "07:00-15:00",
+   "wed": "07:00-15:00",
+   "thu": "07:00-15:00",
+   "fri": "07:00-15:00",
+   "sat": "07:00-15:00",
+   "sun": "07:00-15:00"
+  },
+  "buttons": [
+   {
+    "label": "Order Ahead",
+    "url": "https://www.doordash.com/"
+   },
+   {
+    "label": "Instagram",
+    "url": "https://www.instagram.com/"
+   }
+  ]
+ },
+ {
+  "id": "juniper-grill",
+  "name": "Juniper Grill",
+  "cuisine": "American",
+  "area": "Southern Highlands",
+  "tier": "$$",
+  "photo": "https://images.sixcrd.com/images/bbq-pulled-pork.jpg",
+  "phone": "+17025550104",
+  "address": "10550 Southern Highlands Pkwy, Las Vegas, NV 89141",
+  "lat": 35.9974346,
+  "lng": -115.2056997,
+  "hours": {
+   "mon": "11:00-21:00",
+   "tue": "11:00-21:00",
+   "wed": "11:00-21:00",
+   "thu": "11:00-21:00",
+   "fri": "11:00-23:00",
+   "sat": "11:00-23:00",
+   "sun": "11:00-21:00"
+  },
+  "happy": "Daily, 3 to 5 PM",
+  "buttons": [
+   {
+    "label": "Order Online",
+    "url": "https://www.doordash.com/"
+   },
+   {
+    "label": "Reservations",
+    "url": "https://www.opentable.com/"
+   }
+  ]
+ },
+ {
+  "id": "golden-spoon",
+  "name": "Golden Spoon Bakery",
+  "cuisine": "Bakery",
+  "area": "Green Valley",
+  "tier": "$",
+  "photo": "https://sixcrd-widgets.pages.dev/pincrd/images/golden-spoon-bakery.jpg",
+  "phone": "+17025550110",
+  "address": "Eastern Ave & Horizon Ridge Pkwy, Henderson",
+  "lat": 36.0105,
+  "lng": -115.0995,
+  "hours": {
+   "mon": "07:00-15:00",
+   "tue": "07:00-15:00",
+   "wed": "07:00-15:00",
+   "thu": "07:00-15:00",
+   "fri": "07:00-15:00",
+   "sat": "08:00-15:00",
+   "sun": "08:00-14:00"
+  },
+  "happy": "",
+  "perk": "Free cookie with any coffee before 10 AM. Mention Menu15.",
+  "about": "Layer cakes, tarts, and fresh pastries made every morning.",
+  "website": "https://example.com/",
+  "buttons": [
+   {
+    "label": "Order ahead",
+    "url": "https://example.com/order"
+   }
+  ]
+ },
+ {
+  "id": "sunny-day",
+  "name": "Sunny Day Coffee Co.",
+  "cuisine": "Coffee",
+  "area": "Southwest",
+  "tier": "$",
+  "photo": "https://sixcrd-widgets.pages.dev/pincrd/images/sunny-day-coffee.jpg",
+  "phone": "+17025550101",
+  "address": "Rainbow Blvd & Warm Springs Rd, Las Vegas",
+  "lat": 36.0566,
+  "lng": -115.243,
+  "hours": {
+   "mon": "07:00-15:00",
+   "tue": "07:00-15:00",
+   "wed": "07:00-15:00",
+   "thu": "07:00-15:00",
+   "fri": "07:00-15:00",
+   "sat": "08:00-15:00",
+   "sun": "08:00-14:00"
+  },
+  "happy": "",
+  "perk": "Second latte half off, weekday mornings.",
+  "about": "Espresso drinks, drip coffee, and pastries in a sunny corner shop.",
+  "website": "https://example.com/",
+  "buttons": [
+   {
+    "label": "Menu",
+    "url": "https://example.com/menu"
+   }
+  ]
+ },
+ {
+  "id": "slice-house",
+  "name": "Slice House Pizza",
+  "cuisine": "Pizza",
+  "area": "Southwest",
+  "tier": "$",
+  "photo": "https://sixcrd-widgets.pages.dev/pincrd/images/slice-house-pizza.jpg",
+  "phone": "+17025550144",
+  "address": "Durango Dr & Warm Springs Rd, Las Vegas",
+  "lat": 36.056,
+  "lng": -115.2795,
+  "hours": {
+   "mon": "11:00-22:00",
+   "tue": "11:00-22:00",
+   "wed": "11:00-22:00",
+   "thu": "11:00-22:00",
+   "fri": "11:00-23:00",
+   "sat": "11:00-23:00",
+   "sun": "11:00-21:00"
+  },
+  "happy": "Every day, 3 to 5 PM",
+  "perk": "Free garlic knots with any large pizza.",
+  "about": "New York style pies by the slice or whole.",
+  "website": "https://example.com/",
+  "buttons": [
+   {
+    "label": "Order online",
+    "url": "https://example.com/order"
+   }
+  ]
+ },
+ {
+  "id": "taqueria-luna",
+  "name": "Taqueria Luna",
+  "cuisine": "Mexican",
+  "area": "Downtown",
+  "tier": "$",
+  "photo": "https://sixcrd-widgets.pages.dev/pincrd/images/taqueria-luna.jpg",
+  "phone": "+17025550172",
+  "address": "Fremont St & 8th St, Las Vegas",
+  "lat": 36.1665,
+  "lng": -115.1385,
+  "hours": {
+   "mon": "11:00-22:00",
+   "tue": "11:00-22:00",
+   "wed": "11:00-22:00",
+   "thu": "11:00-22:00",
+   "fri": "11:00-23:00",
+   "sat": "11:00-23:00",
+   "sun": "11:00-21:00"
+  },
+  "happy": "Monday to Friday, 4 to 6 PM",
+  "perk": "Chips and salsa on the house with two tacos.",
+  "about": "Street tacos, aguas frescas, and late-night bites downtown.",
+  "website": "https://example.com/",
+  "buttons": [
+   {
+    "label": "Menu",
+    "url": "https://example.com/menu"
+   }
+  ]
+ },
+ {
+  "id": "desert-bloom",
+  "name": "Desert Bloom Juice Bar",
+  "cuisine": "Juice and Bowls",
+  "area": "Arts District",
+  "tier": "$$",
+  "photo": "https://sixcrd-widgets.pages.dev/pincrd/images/desert-bloom-juice-bar.jpg",
+  "phone": "+17025550188",
+  "address": "Main St & California Ave, Las Vegas",
+  "lat": 36.159,
+  "lng": -115.153,
+  "hours": {
+   "mon": "07:00-15:00",
+   "tue": "07:00-15:00",
+   "wed": "07:00-15:00",
+   "thu": "07:00-15:00",
+   "fri": "07:00-15:00",
+   "sat": "08:00-15:00",
+   "sun": "08:00-14:00"
+  },
+  "happy": "",
+  "perk": "Free wellness shot with any bowl.",
+  "about": "Cold-pressed juices, smoothie bowls, and light lunches.",
+  "website": "https://example.com/",
+  "buttons": [
+   {
+    "label": "Order ahead",
+    "url": "https://example.com/order"
+   }
+  ]
+ },
+ {
+  "id": "dragon-noodle",
+  "name": "Dragon Noodle House",
+  "cuisine": "Chinese",
+  "area": "Chinatown",
+  "tier": "$$",
+  "photo": "",
+  "phone": "+17025550199",
+  "address": "Spring Mountain Rd & Jones Blvd, Las Vegas",
+  "lat": 36.126,
+  "lng": -115.224,
+  "hours": {
+   "mon": "11:00-22:00",
+   "tue": "11:00-22:00",
+   "wed": "11:00-22:00",
+   "thu": "11:00-22:00",
+   "fri": "11:00-23:00",
+   "sat": "11:00-23:00",
+   "sun": "11:00-21:00"
+  },
+  "happy": "Sunday to Thursday, 9 to 11 PM",
+  "perk": "Free dumplings with two entrees.",
+  "about": "Hand-pulled noodles and soup dumplings, open late.",
+  "website": "https://example.com/",
+  "buttons": [
+   {
+    "label": "Order online",
+    "url": "https://example.com/order"
+   }
+  ]
+ }
+];
