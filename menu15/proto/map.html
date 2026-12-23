@@ -55,6 +55,57 @@
   .acts .wide{grid-column:1/-1}
   .x{position:absolute;right:10px;top:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(0,0,0,.2);display:grid;place-items:center;cursor:pointer}
 
+  /* Menu15 listing (matches the GoodBarber listing order) */
+  .m15{--teal:#176B87;--coral:#C25440;--soft:#E9EFF2;--rule:#D5DFE5;--txt:#1E2930;--sub:#566570;color:var(--txt);background:#F7F9FA}
+  .m15 .lb{padding:16px 16px 20px}
+  .m15 .kick{font-size:12px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:var(--teal);margin-bottom:4px}
+  .m15 h2{font-size:24px}
+  .m15 .hrs{margin:10px 0 12px;background:var(--soft);border:1px solid var(--rule);border-radius:8px}
+  .m15 .hrs summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:10px 12px;font-weight:700;font-size:15px}
+  .m15 .hrs summary::-webkit-details-marker{display:none}
+  .m15 .dot{width:10px;height:10px;border-radius:50%;flex:none}
+  .m15 .dot.on{background:#2f8a4e}.m15 .dot.off{background:#b23a17}
+  .m15 .hrs summary .chev{margin-left:auto;transition:transform .2s}
+  .m15 .hrs[open] summary .chev{transform:rotate(180deg)}
+  .m15 .week{margin:0;padding:0 12px 10px;list-style:none;font-size:14px}
+  .m15 .week li{display:flex;justify-content:space-between;padding:3px 0;border-top:1px solid var(--rule)}
+  .m15 .week li.today{font-weight:700;color:var(--teal)}
+  .m15 .happy{background:var(--soft);border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:12px}
+  .m15 .happy strong{color:var(--teal)}
+  .m15 .perk{background:#fff4e5;border:1px dashed #e0a526;border-radius:8px;padding:10px 12px;font-size:14px;margin-bottom:14px}
+  .m15 .perk strong{color:#8a5a00}
+  .m15 .mhead{margin:4px 0 12px;text-align:center;font:800 15px/1.3 var(--H);letter-spacing:4px;text-transform:uppercase;color:var(--teal)}
+  .m15 .tabs{display:flex;gap:7px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:thin}
+  .m15 .tab{flex:0 0 auto;border:1px solid var(--rule);background:var(--soft);color:var(--txt);padding:10px 13px;border-radius:8px;font:700 14px var(--H);white-space:nowrap;cursor:pointer}
+  .m15 .tab[aria-selected="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+  .m15 .item{padding:13px 0;border-bottom:1px solid var(--rule)}
+  .m15 .item:last-child{border-bottom:0}
+  .m15 .ih{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+  .m15 .in{font-weight:700;font-size:17px}
+  .m15 .ip{font-weight:700;color:var(--teal);white-space:nowrap;font-size:17px}
+  .m15 .id{font-size:15px;color:var(--sub);margin-top:3px}
+  .m15 .labels{display:flex;flex-wrap:wrap;gap:5px;margin-top:7px}
+  .m15 .label{font-size:12px;font-weight:600;border:1px solid var(--rule);border-radius:6px;background:var(--soft);padding:3px 8px}
+  .m15 .note{border-top:1px solid var(--rule);margin-top:14px;padding-top:12px;color:var(--sub);font-size:12px;line-height:1.55}
+  .m15 .note strong{display:block;letter-spacing:.5px;margin-bottom:6px}
+  .m15 .divider{display:flex;align-items:center;gap:8px;margin:18px 0 14px}
+  .m15 .divider span{flex:1;height:3px;background:var(--teal)}
+  .m15 .divider i{width:12px;height:12px;border-radius:50%;background:var(--teal)}
+  .m15 .cross{font-size:14px;color:var(--sub);margin-bottom:8px}
+  .m15 .about{font-size:15px;line-height:1.6;margin:0 0 16px}
+  .m15 .b2{display:flex;gap:8px;margin-bottom:8px}
+  .m15 .b2 a,.m15 .bw{display:flex;align-items:center;justify-content:center;gap:6px;flex:1;min-height:48px;padding:12px 8px;border-radius:8px;text-decoration:none;text-align:center;font:700 14px var(--H);border:1px solid var(--teal);cursor:pointer}
+  .m15 .solid{background:var(--coral);border-color:var(--coral)!important;color:#fff}
+  .m15 .out{background:#F7F9FA;color:var(--teal)}
+  .m15 .plans{background:var(--soft);color:var(--txt);border-color:var(--rule)!important;margin-bottom:8px;width:100%}
+  .m15 .onmap{background:#fff;color:var(--teal);width:100%;margin-bottom:8px}
+  .m15 .quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+  .m15 .rev{text-align:center;margin:6px 0 16px}
+  .m15 .rev a{color:var(--teal);font-weight:700;font-size:14px;text-decoration:none}
+  .m15 .blk{border-top:1px solid var(--rule);padding-top:12px;margin-top:12px}
+  .m15 .bt{font-size:11px;font-weight:800;letter-spacing:1.1px;color:var(--sub);text-transform:uppercase;margin-bottom:6px}
+  .m15 .chips{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:14px;margin:0;padding:0;list-style:none}
+
   /* Map sheet */
   .mapdlg{width:100%;max-width:none;height:100%;max-height:none;margin:0;background:#fff}
   .mapdlg[open]{display:flex;flex-direction:column}
@@ -146,22 +197,79 @@
 
   /* Listing pop-up */
   var lst = document.getElementById('lst'), opener = null;
+  var DAYN = { mon: 'Monday', tue: 'Tuesday', wed: 'Wednesday', thu: 'Thursday', fri: 'Friday', sat: 'Saturday', sun: 'Sunday' };
+  function t12(hm) { var a = hm.split(':'), h = +a[0] % 24, m = a[1]; return (h % 12 || 12) + (m !== '00' ? ':' + m : '') + (h < 12 ? ' AM' : ' PM'); }
+  function range(h) { if (!h) return 'Closed'; var a = h.split('-'); return t12(a[0]) + ' to ' + t12(a[1]); }
+  function statusLine(r) {
+    var v = vegas(), h = r.hours && r.hours[v.day], on = openNow(r);
+    if (on && h) return { on: true, text: 'Open now, until ' + t12(h.split('-')[1]) };
+    return { on: false, text: 'Closed now' + (h ? ', today ' + range(h) : '') };
+  }
+  function hoursBlock(r) {
+    var st = statusLine(r), today = vegas().day;
+    return '<details class="hrs"><summary><span class="dot ' + (st.on ? 'on' : 'off') + '" aria-hidden="true"></span>' + esc(st.text) +
+      '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg><span class="sr">. Show all hours</span></summary>' +
+      '<ul class="week">' + ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) {
+        return '<li' + (d === today ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(r.hours && r.hours[d])) + '</span></li>';
+      }).join('') + '</ul></details>';
+  }
+  function menuBlock(r) {
+    if (!r.menu || !r.menu.length) return '';
+    var tabs = r.menu.map(function (sec, n) {
+      return '<button type="button" class="tab" role="tab" id="mt-' + n + '" aria-controls="mp-' + n + '" aria-selected="' + (n === 0) + '" tabindex="' + (n ? -1 : 0) + '">' + esc(sec.title) + '</button>';
+    }).join('');
+    var panels = r.menu.map(function (sec, n) {
+      return '<div class="panel" role="tabpanel" id="mp-' + n + '" aria-labelledby="mt-' + n + '"' + (n ? ' hidden' : '') + '>' + sec.items.map(function (it) {
+        return '<div class="item"><div class="ih"><span class="in">' + esc(it[0]) + '</span><span class="ip">$' + esc(it[1]) + '</span></div>' +
+          (it[2] ? '<div class="id">' + esc(it[2]) + '</div>' : '') +
+          (it.length > 3 ? '<div class="labels" aria-label="Dietary information">' + it.slice(3).map(function (l) { return '<span class="label">' + esc(l) + '</span>'; }).join('') + '</div>' : '') + '</div>';
+      }).join('') + '</div>';
+    }).join('');
+    return '<section aria-label="Restaurant menu"><h3 class="mhead">Full Menu</h3><div class="tabs" role="tablist" aria-label="Menu sections">' + tabs + '</div>' + panels +
+      '<div class="note"><strong>MENU INFORMATION AND ALLERGEN NOTICE</strong>Menu items, prices and availability are provided by the restaurant and may change without notice. Dietary labels are a guide, not a guarantee; food is prepared in kitchens that may also handle nuts, shellfish, gluten, dairy and other allergens. If you have a food allergy or dietary need, please tell your server before ordering.</div></section>';
+  }
   function openListing(i, from) {
-    var r = R[i], on = openNow(r); opener = from || document.activeElement;
+    var r = R[i]; opener = from || document.activeElement;
+    var btns = (r.buttons || []).slice(0, 2).map(function (b, n) {
+      return '<a class="' + (n ? 'out' : 'solid') + '" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.label) + '<span class="sr"> (opens in a new tab)</span></a>';
+    }).join('');
+    var plans = 'https://lv.menucrd.com/make-plans?venue=' + encodeURIComponent(r.name) + (r.cross ? '&cross=' + encodeURIComponent(r.cross) : '');
+    lst.className = 'lst m15';
     lst.innerHTML = '<button type="button" class="x" data-close aria-label="Close listing"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 12 12"><path d="M2 2l8 8M10 2l-8 8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>' +
       photo(r, 'ph') +
-      '<div class="lb"><h2 id="lst-name">' + esc(r.name) + '</h2><p class="mt">' + esc(r.cuisine) + ', ' + esc(r.area) + (r.tier ? ', ' + esc(r.tier) : '') + '</p>' +
-      '<p class="op ' + (on ? 'on' : 'off') + '">' + (on ? 'Open now' : 'Closed now') + '</p>' +
-      (r.about ? '<div class="row"><p>' + esc(r.about) + '</p></div>' : '') +
-      (r.happy ? '<div class="row"><h3>Happy hour</h3><p>' + esc(r.happy) + '</p></div>' : '') +
-      (r.perk ? '<div class="row"><h3>Menu15 perk</h3><p>' + esc(r.perk) + '</p></div>' : '') +
-      '<div class="row"><h3>Where</h3><p>' + esc(r.address) + '</p></div>' +
-      '<div class="acts">' +
-        '<button type="button" class="main wide" data-onmap="' + i + '"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>View on map</button>' +
-        '<a href="tel:' + esc(r.phone) + '">Call</a><a href="' + esc(dir(r)) + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a>' +
-      '</div></div>';
+      '<div class="lb"><div class="kick">' + esc(r.area) + ' <span aria-hidden="true">&bull;</span> ' + esc(r.cuisine) + '</div>' +
+      '<h2 id="lst-name">' + esc(r.name) + '</h2>' +
+      hoursBlock(r) +
+      (r.happy ? '<div class="happy"><strong><span aria-hidden="true">&#127865;</span> Happy Hour:</strong> ' + esc(r.happy) + '</div>' : '') +
+      (r.perk ? '<div class="perk"><strong>Menu15 perk:</strong> ' + esc(r.perk) + '</div>' : '') +
+      menuBlock(r) +
+      (r.menu ? '<div class="divider" aria-hidden="true"><span></span><i></i><span></span></div>' : '') +
+      (r.cross ? '<div class="cross">' + esc(r.cross) + '</div>' : '<div class="cross">' + esc(r.address) + '</div>') +
+      (r.about ? '<p class="about">' + esc(r.about) + '</p>' : '') +
+      (btns ? '<div class="b2">' + btns + '</div>' : '') +
+      '<a class="bw plans" href="' + esc(plans) + '">Make Plans</a>' +
+      '<button type="button" class="bw onmap" data-onmap="' + i + '"><svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>View on map</button>' +
+      '<div class="quick b2"><a class="out" href="tel:' + esc(r.phone) + '" aria-label="Call ' + esc(r.name) + '">Call</a><a class="out" href="' + esc(dir(r)) + '" target="_blank" rel="noopener noreferrer">Directions<span class="sr"> (opens in a new tab)</span></a></div>' +
+      (r.reviews ? '<p class="rev"><a href="' + esc(r.reviews) + '" target="_blank" rel="noopener noreferrer">Read reviews on Google <span aria-hidden="true">&rarr;</span><span class="sr"> (opens in a new tab)</span></a></p>' : '') +
+      (r.services && r.services.length ? '<div class="blk"><div class="bt">Service Options</div><ul class="chips">' + r.services.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      (r.amenities && r.amenities.length ? '<div class="blk"><div class="bt">Amenities</div><ul class="chips">' + r.amenities.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+      '</div>';
     lst.showModal();
     lst.querySelector('.x').focus();
+  }
+  /* menu tabs: click and arrow keys */
+  lst.addEventListener('click', function (e) {
+    var t = e.target.closest('.tab'); if (!t) return;
+    showTab(t);
+  });
+  lst.addEventListener('keydown', function (e) {
+    var t = e.target.closest('.tab'); if (!t || (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft')) return;
+    var all = [].slice.call(lst.querySelectorAll('.tab')), k = all.indexOf(t) + (e.key === 'ArrowRight' ? 1 : -1);
+    var nx = all[(k + all.length) % all.length]; showTab(nx); nx.focus(); e.preventDefault();
+  });
+  function showTab(t) {
+    lst.querySelectorAll('.tab').forEach(function (b) { var on = b === t; b.setAttribute('aria-selected', on); b.tabIndex = on ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !on; });
   }
   lst.addEventListener('click', function (e) {
     if (e.target === lst || e.target.closest('[data-close]')) { lst.close(); return; }
