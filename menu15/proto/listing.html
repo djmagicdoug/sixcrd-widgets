@@ -43,7 +43,13 @@
   .menu{grid-area:menu;min-width:0}
   .s1{grid-area:s1}
   .s2{grid-area:s2}
-  @media(max-width:920px){.layout{grid-template-columns:1fr;grid-template-areas:"s1" "menu" "s2";grid-template-rows:auto}}
+  .perk-bot{display:none}
+  @media(max-width:920px){.layout{grid-template-columns:1fr;grid-template-areas:"s1" "menu" "s2";grid-template-rows:auto;padding-top:16px}
+    .perk-top{display:none}.perk-bot{display:block;margin-top:20px}
+    .s2{padding-top:24px}
+    .hero{min-height:300px}.hero .wrap{padding-top:76px;padding-bottom:20px}
+    .s1{display:grid;grid-template-columns:1fr;gap:0}
+    .hh{padding:9px 12px}}
 
   /* status + happy hour (side top) */
   .card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:12px}
@@ -192,10 +198,11 @@
           ['mon', 'tue', 'wed', 'thu', 'fri', 'sat', 'sun'].map(function (d) { return '<li' + (d === v.day ? ' class="today"' : '') + '><span>' + DAYN[d] + '</span><span>' + esc(range(r.hours && r.hours[d])) + '</span></li>'; }).join('') +
         '</ul></details>' +
         (r.happy ? '<div class="hh"><span aria-hidden="true" style="font-size:20px">&#127865;</span><div><b>Happy hour' + (hhToday() ? '<span class="today">Today</span>' : '') + '</b>' + esc(r.happy) + '</div></div>' : '') +
-        (r.perk ? '<div class="perk"><b>Menu15 perk:</b> ' + esc(r.perk) + '</div>' : '') +
+        (r.perk ? '<div class="perk perk-top"><b>Menu15 perk:</b> ' + esc(r.perk) + '</div>' : '') +
       '</div>' +
       '<section class="menu" aria-labelledby="menu-h">' + menuHtml + '</section>' +
       '<div class="s2">' +
+        (r.perk ? '<div class="perk perk-bot"><b>Menu15 perk:</b> ' + esc(r.perk) + '</div>' : '') +
         (btns ? '<div class="btns">' + btns + '</div>' : '') +
         '<a class="btn wide plans" href="' + esc(plans) + '">Make Plans</a>' +
         '<div class="card"><p class="bt">Contact</p><ul class="contact">' +
