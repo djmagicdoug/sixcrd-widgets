@@ -69,8 +69,8 @@
   .bub.sel{transform:scale(1.35);box-shadow:0 0 0 3px var(--gold),0 6px 14px rgba(0,0,0,.4)}
   .bub-l{position:absolute;left:50%;top:58px;transform:translateX(-50%);white-space:nowrap;background:var(--navy);color:#fff;font-family:var(--H);font-weight:700;font-size:12px;padding:3px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
   .leaflet-div-icon{background:none;border:0}
-  .marker-cluster-small,.marker-cluster-medium,.marker-cluster-large{background:rgba(23,54,93,.25)}
-  .marker-cluster-small div,.marker-cluster-medium div,.marker-cluster-large div{background:var(--navy);color:#fff;font-family:var(--H);font-weight:800}
+  .leaflet-container .marker-cluster-small,.leaflet-container .marker-cluster-medium,.leaflet-container .marker-cluster-large{background:rgba(23,54,93,.25)}
+  .leaflet-container .marker-cluster-small div,.leaflet-container .marker-cluster-medium div,.leaflet-container .marker-cluster-large div{background:var(--navy);color:#fff;font-family:var(--H);font-weight:800}
   .me{width:18px;height:18px;border-radius:50%;background:#2f6fd6;border:3px solid #fff;box-shadow:0 0 0 6px rgba(47,111,214,.25)}
   /* bottom mini card */
   .mini{position:absolute;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom));z-index:600;display:flex;gap:12px;align-items:center;background:#fff;border-radius:12px;padding:10px;box-shadow:0 10px 30px rgba(0,0,0,.3);max-width:480px;margin:0 auto}
@@ -217,7 +217,7 @@
     if (i < 0) { mini.hidden = true; return; }
     var r = R[i], on = openNow(r);
     markers[i].setIcon(icon(r, true)).setZIndexOffset(1000);
-    if (fly) cluster.zoomToShowLayer(markers[i], function () { map.setView([r.lat, r.lng], Math.max(map.getZoom(), 14)); });
+    if (fly) map.setView([r.lat, r.lng], 16, { animate: false });
     mini.innerHTML = '<span class="t" aria-hidden="true"' + (r.photo ? ' style="background-image:url(\'' + esc(r.photo) + '\')"' : '') + '></span>' +
       '<span class="i"><span class="nm" style="display:block">' + esc(r.name) + '</span><span class="mt" style="display:block">' + esc(r.cuisine) + ', ' + esc(r.area) + '</span>' +
       '<span class="op ' + (on ? 'on' : 'off') + '" style="display:block">' + (on ? 'Open now' : 'Closed now') + '</span></span>' +
