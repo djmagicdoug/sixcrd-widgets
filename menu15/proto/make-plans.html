@@ -126,17 +126,25 @@
 .m15top nav a{color:#1E2930;text-decoration:none;font:700 13px Montserrat,system-ui,sans-serif;letter-spacing:1.4px;text-transform:uppercase}
 .m15top nav a[aria-current="page"]{color:#176B87}
 @media(max-width:720px){.m15top nav{display:none}}
-.gb-microapp-root h1{font-family:Fraunces,Georgia,serif!important;font-weight:500!important;letter-spacing:-.5px}
+.phero{position:relative;min-height:300px;display:flex;align-items:flex-end;color:#fff;background:#3a2f28 center/cover no-repeat;isolation:isolate;font-family:Lato,system-ui,sans-serif}
+.phero::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(20,16,12,.4) 0%,rgba(20,16,12,.3) 40%,rgba(20,16,12,.85) 100%)}
+.phero .pw{width:100%;max-width:760px;margin:0 auto;padding:70px 16px 30px}
+.pkick{margin:0 0 10px;font-size:12.5px;letter-spacing:3px;text-transform:uppercase;color:#f3e7dc}
+.phero h1{margin:0;font-family:Fraunces,Georgia,serif;font-weight:500;font-size:clamp(40px,6vw,64px);line-height:1;letter-spacing:-1.2px;color:#fff}
+.plede{margin:12px 0 0;font-size:17px;color:#efe6dd}
+@media(max-width:720px){.phero{min-height:240px}}
 </style>
 <header class="m15top"><div class="w"><a href="home.html"><img src="menu15-logo-mark.png" alt="Menu15 home" width="128" height="46"></a>
 <nav aria-label="Main"><a href="home.html">Menus</a><a href="nearby.html">Nearby</a><a href="make-plans.html" aria-current="page">Make Plans</a><a href="home.html?map=all">Map</a></nav></div></header>
+<section class="phero" style="background-image:url('img/plans-hero.jpg')" aria-labelledby="planner-heading">
+  <div class="pw">
+    <p class="pkick">Breakfast, lunch, dinner or drinks</p>
+    <h1 id="planner-heading">Make Plans</h1>
+    <p class="plede">Pick a spot, then share it with the group.</p>
+  </div>
+</section>
 <div class="gb-microapp-root">
   <main class="content-wrapper">
-    <section class="intro" aria-labelledby="planner-heading">
-      <p class="eyebrow">Breakfast, lunch, dinner or drinks</p>
-      <h1 id="planner-heading">Make Plans</h1>
-      <p class="intro-copy">Pick a spot, then share it with the group.</p>
-    </section>
 
     <p class="loading-note" data-loading role="status" aria-live="polite">Loading your plans…</p>
 
