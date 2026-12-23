@@ -99,16 +99,16 @@
   .b2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
   .btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 8px;border-radius:8px;text-decoration:none;text-align:center;font:700 14px var(--H);border:1.5px solid var(--teal);background:#fff;color:var(--teal)}
   .btn.solid{background:var(--teal);color:#fff}
+  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:#1E2930;text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
+  @media(max-width:720px){.tnav{display:none}}
 </style>
 </head>
-<body>
+<body data-tab="nearby">
 <header class="top"><div class="wrap">
   <a href="home.html"><img src="menu15-logo-mark.png" alt="Menu15 home" width="128" height="46"></a>
-  <a class="back" href="home.html">All menus</a>
+  <nav class="tnav" aria-label="Main"><a href="home.html">Menus</a><a href="nearby.html" aria-current="page" style="color:var(--teal)">Nearby</a><a href="make-plans.html">Make Plans</a><a href="home.html?map=all">Map</a></nav>
 </div></header>
-<div class="pv"><div class="wrap"><b>Nearby concepts.</b><span>Switch between two looks, then tap a business.</span>
-  <div class="seg" role="group" aria-label="Choose a layout"><button type="button" data-view="cards" aria-pressed="true">A: Business cards</button><button type="button" data-view="list" aria-pressed="false">B: Compact list</button></div>
-</div></div>
+
 
 <main class="wrap">
   <div class="head">
@@ -233,5 +233,6 @@
   var o = qs.get('open'); if (o) { var oi = N.map(function (b) { return b.id; }).indexOf(o); if (oi > -1) openBiz(oi); }
 })();
 </script>
+<script src="m15-shell.js"></script>
 </body>
 </html>

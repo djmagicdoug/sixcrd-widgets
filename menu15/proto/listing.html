@@ -129,12 +129,14 @@
   .nbx b{display:block;font:800 14.5px var(--H)}
   .nbx span{font-size:13px;color:var(--sub)}
   .nball{display:block;margin-top:8px;color:var(--teal);font:700 14px var(--H);text-decoration:none}
+  .tnav{margin-left:auto;display:flex;gap:20px}.tnav a{color:#1E2930;text-decoration:none;font:700 13px var(--H);letter-spacing:1.4px;text-transform:uppercase}
+  @media(max-width:720px){.tnav{display:none}}
 </style>
 </head>
-<body>
+<body data-tab="menus">
 <header class="top"><div class="wrap">
   <a class="brand" href="home.html"><img src="menu15-logo-mark.png" alt="Menu15 home" width="133" height="48"></a>
-  <a class="back" href="home.html">All menus</a>
+  <nav class="tnav" aria-label="Main"><a href="home.html">Menus</a><a href="nearby.html">Nearby</a><a href="make-plans.html">Make Plans</a><a href="home.html?map=all">Map</a></nav>
 </div></header>
 <main id="page"></main>
 <footer class="ft"><div class="wrap"><img src="menu15-logo.png" alt="Menu15, Discover Local" width="260" height="112"><p>Prototype. Sample restaurants, not live listings.</p></div></footer>
@@ -213,7 +215,7 @@
   var btns = (r.buttons || []).slice(0, 2).map(function (b, n) {
     return '<a class="btn' + (n ? '' : ' solid') + '" href="' + esc(b.url) + '" target="_blank" rel="noopener noreferrer">' + esc(b.label) + '<span class="sr"> (opens in a new tab)</span></a>';
   }).join('');
-  var plans = 'https://lv.menucrd.com/make-plans?venue=' + encodeURIComponent(r.name) + (r.cross ? '&cross=' + encodeURIComponent(r.cross) : '');
+  var plans = 'make-plans.html?venue=' + encodeURIComponent(r.name) + (r.cross ? '&cross=' + encodeURIComponent(r.cross) : '') + '&link=' + encodeURIComponent(location.origin + location.pathname + '?r=' + r.id);
 
   page.innerHTML =
     '<section class="hero" style="background-image:url(\'' + esc(r.photo) + '\')" aria-labelledby="name">' + (r.photo ? '' : '<span class="ini" aria-hidden="true">' + esc(initials(r.name)) + '</span>') +
@@ -266,5 +268,6 @@
   });
 })();
 </script>
+<script src="m15-shell.js"></script>
 </body>
 </html>

@@ -204,10 +204,10 @@
   .ft img{height:auto;max-width:260px;width:100%}
 </style>
 </head>
-<body>
+<body data-tab="menus">
 <header class="top"><div class="wrap">
   <a class="brand" href="home.html"><img src="menu15-logo-mark.png" alt="Menu15 home" width="133" height="48"></a>
-  <nav class="nav" aria-label="Main"><a href="#restaurants">Menus</a><a href="#happy">Happy hours</a><a href="nearby.html">Nearby</a><a href="#" data-map>Map</a><a class="cta" href="#">List your restaurant</a></nav>
+  <nav class="nav" aria-label="Main"><a href="#restaurants">Menus</a><a href="#happy">Happy hours</a><a href="nearby.html">Nearby</a><a href="make-plans.html">Make Plans</a><a href="#" data-map>Map</a><a class="cta" href="#">List your restaurant</a></nav>
 </div></header>
 <section class="hero" style="background-image:url('https://images.sixcrd.com/images/bbq-pulled-pork.jpg')" aria-labelledby="h1">
   <div class="wrap">
@@ -343,7 +343,8 @@
   document.querySelector('[data-map]').addEventListener('click', function (e) { e.preventDefault(); openMap(); });
   renderAll();
   var mq = new URLSearchParams(location.search).get('map');
-  if (mq) { var mi = R.map(function (x) { return x.id; }).indexOf(mq); if (mi > -1) setTimeout(function () { openMap(mi); }, 0); }
+  if (mq) { var mi = R.map(function (x) { return x.id; }).indexOf(mq); setTimeout(function () { if (mi > -1) openMap(mi); else openMap(); }, 0); }
+  document.addEventListener('click', function (e) { var t = e.target.closest('.m15tabs [data-map]'); if (t) { e.preventDefault(); openMap(); } });
 
   /* Listing pop-up */
   var lst = document.getElementById('lst'), opener = null;
@@ -508,5 +509,6 @@
   });
 })();
 </script>
+<script src="m15-shell.js"></script>
 </body>
 </html>
