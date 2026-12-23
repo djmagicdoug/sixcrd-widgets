@@ -121,6 +121,14 @@
   .msec{scroll-margin-top:128px}
   .ft{background:#fff;color:var(--sub);border-top:1px solid var(--line);text-align:center}
   .ft img{height:auto;max-width:260px;width:100%}
+
+  .nbl{list-style:none;margin:0;padding:0}
+  .nbl li+li{border-top:1px solid var(--line)}
+  .nbl a{display:flex;gap:10px;align-items:center;padding:8px 0;text-decoration:none;color:var(--ink)}
+  .nbt{flex:none;width:44px;height:44px;border-radius:8px;background:var(--soft) center/cover no-repeat}
+  .nbx b{display:block;font:800 14.5px var(--H)}
+  .nbx span{font-size:13px;color:var(--sub)}
+  .nball{display:block;margin-top:8px;color:var(--teal);font:700 14px var(--H);text-decoration:none}
 </style>
 </head>
 <body>
@@ -132,6 +140,7 @@
 <footer class="ft"><div class="wrap"><img src="menu15-logo.png" alt="Menu15, Discover Local" width="260" height="112"><p>Prototype. Sample restaurants, not live listings.</p></div></footer>
 
 <script src="restaurants-proto.js"></script>
+<script src="nearby-proto.js"></script>
 <script>
 (function () {
   var R = window.M15_PROTO || [];
@@ -169,6 +178,16 @@
     chev: '<svg class="chev" aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m6 9 6 6 6-6"/></svg>'
   };
   document.title = r.name + ' menu | Menu15 prototype';
+  function nearbyBlock() {
+    var N = window.M15_NEARBY || [];
+    function mi(b) { var t = Math.PI / 180, dl = (b.lat - r.lat) * t, dg = (b.lng - r.lng) * t;
+      var x = Math.sin(dl / 2) * Math.sin(dl / 2) + Math.cos(r.lat * t) * Math.cos(b.lat * t) * Math.sin(dg / 2) * Math.sin(dg / 2); return 2 * 3958.8 * Math.asin(Math.sqrt(x)); }
+    var near = N.map(function (b) { return { b: b, d: mi(b) }; }).filter(function (x) { return x.d <= 3; }).sort(function (a, b) { return a.d - b.d; }).slice(0, 4);
+    if (!near.length) return '';
+    return '<div class="card nb"><p class="bt">Around the corner</p><ul class="nbl">' + near.map(function (x) {
+      return '<li><a href="nearby.html?near=' + encodeURIComponent(r.id) + '&open=' + encodeURIComponent(x.b.id) + '"><span class="nbt" aria-hidden="true"' + (x.b.photo ? ' style="background-image:url(\'' + esc(x.b.photo) + '\')"' : '') + '></span><span class="nbx"><b>' + esc(x.b.name) + '</b><span>' + esc(x.b.category) + ', ' + (x.d < 0.1 ? 'next door' : x.d.toFixed(1) + ' mi') + '</span></span></a></li>';
+    }).join('') + '</ul><a class="nball" href="nearby.html?near=' + encodeURIComponent(r.id) + '">See everything nearby <span aria-hidden="true">&rarr;</span></a></div>';
+  }
   var dirUrl = 'https://www.google.com/maps/dir/?api=1&destination=' + r.lat + ',' + r.lng;
   var on = openNow(), v = vegas(), todayH = r.hours && r.hours[v.day];
   var status = on && todayH ? 'Open now, until ' + t12(todayH.split('-')[1]) : 'Closed now' + (todayH ? ', today ' + range(todayH) : '');
@@ -225,6 +244,7 @@
         (r.about ? '<div class="card"><p class="bt">About</p><p class="about">' + esc(r.about) + '</p></div>' : '') +
         (r.services && r.services.length ? '<div class="card"><p class="bt">Service options</p><ul class="chips">' + r.services.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
         (r.amenities && r.amenities.length ? '<div class="card"><p class="bt">Amenities</p><ul class="chips">' + r.amenities.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '') +
+        nearbyBlock() +
       '</div>' +
     '</div>';
 
