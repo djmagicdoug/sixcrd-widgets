@@ -217,7 +217,7 @@
     if (i < 0) { mini.hidden = true; return; }
     var r = R[i], on = openNow(r);
     markers[i].setIcon(icon(r, true)).setZIndexOffset(1000);
-    if (fly) map.setView([r.lat, r.lng], 16, { animate: false });
+    if (fly) map.setView([r.lat, r.lng], 14, { animate: false });
     mini.innerHTML = '<span class="t" aria-hidden="true"' + (r.photo ? ' style="background-image:url(\'' + esc(r.photo) + '\')"' : '') + '></span>' +
       '<span class="i"><span class="nm" style="display:block">' + esc(r.name) + '</span><span class="mt" style="display:block">' + esc(r.cuisine) + ', ' + esc(r.area) + '</span>' +
       '<span class="op ' + (on ? 'on' : 'off') + '" style="display:block">' + (on ? 'Open now' : 'Closed now') + '</span></span>' +
