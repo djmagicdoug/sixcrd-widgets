@@ -110,15 +110,26 @@
   .chips{display:flex;flex-wrap:wrap;gap:4px 16px;margin:0;padding:0;list-style:none;font-size:14.5px}
   .rev{display:block;text-align:center;color:var(--teal);font:700 14px var(--H);text-decoration:none;margin:6px 0 12px}
   .ft{background:#1f1a16;color:#d9cfc5;padding:28px 0}
+
+  /* Logo header (solid) */
+  .top{position:sticky;top:0;background:rgba(255,255,255,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:30}
+  .top .wrap{height:64px}
+  .brand img{display:block;height:46px;width:auto}
+  .back{color:var(--teal)}
+  .hero .wrap{padding-top:60px}
+  .jump{top:64px}
+  .msec{scroll-margin-top:128px}
+  .ft{background:#fff;color:var(--sub);border-top:1px solid var(--line);text-align:center}
+  .ft img{height:auto;max-width:260px;width:100%}
 </style>
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="home.html" aria-label="Menu15 home">Menu<i>15</i></a>
+  <a class="brand" href="home.html"><img src="menu15-logo-mark.png" alt="Menu15 home" width="133" height="48"></a>
   <a class="back" href="home.html">All menus</a>
 </div></header>
 <main id="page"></main>
-<footer class="ft"><div class="wrap"><span class="brand">Menu<i>15</i></span><p>Prototype. Sample restaurants, not live listings.</p></div></footer>
+<footer class="ft"><div class="wrap"><img src="menu15-logo.png" alt="Menu15, Discover Local" width="260" height="112"><p>Prototype. Sample restaurants, not live listings.</p></div></footer>
 
 <script src="restaurants-proto.js"></script>
 <script>
